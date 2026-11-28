@@ -24,12 +24,14 @@
                     <!-- Converters -->
                     <lConverters:EnumToStringConverter x:Key="EnumToStringConverter"/>
                     <lConverters:ColorToBrushConverter x:Key="ColorToBrushConverter"/>
-                    <lConverters:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+                    <!-- x <lConverters:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>-->
+                    <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
                     <lConverters:BooleanInverterConverter x:Key="BooleanInverterConverter"/>
 
                     <lConverters:ValueConverterGroup x:Key="BooleanToVisibilityInvertedConverter">
                         <lConverters:BooleanInverterConverter/>
-                        <lConverters:BooleanToVisibilityConverter/>
+                        <BooleanToVisibilityConverter/>
+                        <!-- x <lConverters:BooleanToVisibilityConverter/> -->
                     </lConverters:ValueConverterGroup>
 
                     <converters:BaseImageModelToBrushConverter x:Key="BaseImageModelToBrushConverter"/>

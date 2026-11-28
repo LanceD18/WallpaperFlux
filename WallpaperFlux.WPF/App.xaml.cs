@@ -106,16 +106,16 @@ namespace WallpaperFlux.WPF
         }
 
         // Constrains text preview to numbers only
-        private void OnPreviewTextInput_PositiveNumbersOnly(object sender, TextCompositionEventArgs e) => e.Handled = RegexUtil.IsPositiveNumber(e.Text);
+        private void OnPreviewTextInput_PositiveNumbersOnly(object sender, TextCompositionEventArgs e) => e.Handled = RegexUtil.IsPositiveInteger(e.Text);
 
         // Constrains text preview to numbers and decimal places only
-        private void OnPreviewTextInput_PositiveNumbersAndDecimalsOnly(object sender, TextCompositionEventArgs e) => e.Handled = RegexUtil.IsPositiveDecimalNumber(e.Text);
+        private void OnPreviewTextInput_PositiveNumbersAndDecimalsOnly(object sender, TextCompositionEventArgs e) => e.Handled = RegexUtil.IsPositiveDecimal(e.Text);
 
         // Constrains text preview to numbers only, allows negative input
-        private void OnPreviewTextInput_NumbersOnly(object sender, TextCompositionEventArgs e) => e.Handled = RegexUtil.IsNumber(e.Text);
+        private void OnPreviewTextInput_NumbersOnly(object sender, TextCompositionEventArgs e) => e.Handled = RegexUtil.IsInteger(e.Text);
 
         // Constrains text preview to numbers and decimal places only, allows negative input
-        private void OnPreviewTextInput_NumbersAndDecimalsOnly(object sender, TextCompositionEventArgs e) => e.Handled = RegexUtil.IsDecimalNumber(e.Text);
+        private void OnPreviewTextInput_NumbersAndDecimalsOnly(object sender, TextCompositionEventArgs e) => e.Handled = RegexUtil.IsDecimal(e.Text);
 
         #endregion
     }

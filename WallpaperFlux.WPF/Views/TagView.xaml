@@ -46,14 +46,11 @@
             <!-- Categories -->
             <MenuItem Header="Categories">
                 <MenuItem Header="Add" mvx:Bi.nd="Command AddCategoryCommand"/>
-                <!-- <MenuItem Header="Remove"/> -->
             </MenuItem>
 
             <!-- Tags -->
             <MenuItem Header="Tags">
                 <MenuItem Header="Add" mvx:Bi.nd="Command AddTagToSelectedCategoryCommand" IsEnabled="{Binding CategoryIsSelected}"/>
-                <!-- <MenuItem Header="Remove"/> -->
-
                 <Separator/>
 
                 <MenuItem Header="Toggle Tag-Adder" IsCheckable="True" IsChecked="{Binding TagAdderToggle, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">

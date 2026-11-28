@@ -171,7 +171,6 @@ namespace WallpaperFlux.Core.ViewModels
             List<BaseImageModel> filteredImages = new List<BaseImageModel>();
 
             BaseImageModel[] filteredImagesArr;
-
             bool allTypesChecked = CheckedStatic && CheckedGif && CheckedVideo;
 
             if (RadioAllRanks && allTypesChecked) // if we're specifying a rank then we're be 
@@ -188,19 +187,19 @@ namespace WallpaperFlux.Core.ViewModels
                 }
                 else if (RadioUnranked) // filter down to all unranked images
                 {
-                    imageFilter = ThemeUtil.RankController.GetAllUnrankedImages().ToHashSet();
+                    imageFilter = ThemeUtil.RankController.GetAllUnrankedImages()?.ToHashSet();
                 }
                 else if (RadioRanked) // filter down to all ranked images
                 {
-                    imageFilter = ThemeUtil.RankController.GetAllRankedImages().ToHashSet();
+                    imageFilter = ThemeUtil.RankController.GetAllRankedImages()?.ToHashSet();
                 }
                 else if (RadioSpecificRank)
                 {
-                    imageFilter = ThemeUtil.RankController.GetImagesOfRank(SpecifiedRank).ToHashSet();
+                    imageFilter = ThemeUtil.RankController.GetImagesOfRank(SpecifiedRank)?.ToHashSet();
                 }
                 else if (RadioRankRange)
                 {
-                    imageFilter = ThemeUtil.RankController.GetImagesOfRankRange(MinSpecifiedRank, MaxSpecifiedRank).ToHashSet();
+                    imageFilter = ThemeUtil.RankController.GetImagesOfRankRange(MinSpecifiedRank, MaxSpecifiedRank)?.ToHashSet();
                 }
 
                 if (!alreadyCollapsed)
@@ -208,6 +207,8 @@ namespace WallpaperFlux.Core.ViewModels
                     // ? if the images are not collapsed before being checked by the filter, the filter will remove images from sets that are not independent
                     images = ImageUtil.CollapseImages(images); 
                 }
+
+                if (imageFilter == null) return new BaseImageModel[0]; //! note that an imageFilter should be empty not null if nothing was found
 
                 foreach (BaseImageModel image in images)
                 {

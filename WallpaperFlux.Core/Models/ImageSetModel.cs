@@ -467,7 +467,6 @@ namespace WallpaperFlux.Core.Models
             return highestRankedImage;
         }
 
-
         public void UpdateAverageRank(bool checkForEnabled = true)
         {
             int rankSum = 0;

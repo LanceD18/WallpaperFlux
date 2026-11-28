@@ -45,7 +45,8 @@ namespace WallpaperFlux.Core.Controllers
 
             RankData = new VariableRef<Dictionary<ImageType, ReactiveList<ReactiveHashSet<BaseImageModel>>>>(
                 () => dummyRankData,
-                dictionary => throw new Exception("Cannot set RankData"));
+                dictionary => throw new Exception("Cannot set RankData")
+            );
 
             ThemeUtil.RankController.InitializeRankDataImageType(RankData.Get(), ThemeUtil.RankController.GetMaxRank(), imageType);
 

@@ -21,7 +21,7 @@ namespace WallpaperFlux.Core.Models
         protected int _rank;
         public int Rank
         {
-                //xif (this is ImageSetModel imageSet) { imageSet.UpdateImageSetRank(); }
+            //xif (this is ImageSetModel imageSet) { imageSet.UpdateImageSetRank(); }
             get => _rank;
 
             set

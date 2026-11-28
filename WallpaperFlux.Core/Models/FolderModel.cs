@@ -42,16 +42,16 @@ namespace WallpaperFlux.Core.Models
 
         public string PriorityName { get; set; }
 
-        private List<string> _images
+        private HashSet<string> _images
         {
             get
             {
                 if (Directory.Exists(Path))
                 {
-                    return new DirectoryInfo(Path).GetFiles().Select((s) => s.FullName).ToList();
+                    return new DirectoryInfo(Path).GetFiles().Select((s) => s.FullName).ToHashSet();
                 }
 
-                return new List<string>();
+                return new HashSet<string>();
             }
         }
 
